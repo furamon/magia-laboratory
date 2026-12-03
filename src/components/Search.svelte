@@ -75,7 +75,7 @@ function handleBackdropClick(e: MouseEvent): void {
 					width="20"
 					viewBox="0 0 16 16"
 					class="text-neutral-400 shrink-0"
-					style="color: currentcolor"
+					style="color: currentcolor;"
 				>
 					<title>search</title>
 					<path

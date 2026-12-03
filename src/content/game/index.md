@@ -13,7 +13,6 @@ links:
     href: /game/talk
     description: ゲームとかについての好き語りいろいろ。
   - label: 所持ゲームリスト
-    href: https://gamelist.magialabs.blog
-    external: true
+    href: /game/list
     description: 持ってるゲームのやりこんだかリスト。
 ---

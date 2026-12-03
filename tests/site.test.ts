@@ -85,10 +85,8 @@ describe('TOP_CATEGORY_LINKS（エンティティ 3: トップページ用カテ
 		]);
 		expect(game?.links[0]).toMatchObject({ href: '/game/guide' });
 		expect(game?.links[0].external ?? false).toBe(false);
-		expect(game?.links[3]).toMatchObject({
-			href: 'https://gamelist.magialabs.blog',
-			external: true,
-		});
+		expect(game?.links[3]).toMatchObject({ href: '/game/list' });
+		expect(game?.links[3].external ?? false).toBe(false);
 	});
 
 	it('Creation カテゴリのリンクが定義値どおりである', () => {

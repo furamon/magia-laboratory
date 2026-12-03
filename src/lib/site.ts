@@ -48,11 +48,7 @@ export const TOP_CATEGORY_LINKS: TopCategoryLink[] = [
 			{ label: "PlayGuide", href: "/game/guide" },
 			{ label: "PlayDiary", href: "/game/playdiary" },
 			{ label: "TalkRoom", href: "/game/talk" },
-			{
-				label: "GameList",
-				href: "https://gamelist.magialabs.blog",
-				external: true,
-			},
+			{ label: "GameList", href: "/game/list" },
 		],
 	},
 	{

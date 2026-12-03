@@ -66,8 +66,11 @@ function scrollToTop() {
 				<button
 					type="button"
 					aria-label="Light theme"
-					class="rounded-xl py-2 px-3 transition-colors duration-300 {theme === 'light' ? 'bg-neutral-200 text-black dark:bg-neutral-700 dark:text-white' : 'text-neutral-500 hover:text-black dark:text-neutral-400 dark:hover:text-white'}"
-					onclick={() => setTheme('light')}
+					class="rounded-xl py-2 px-3 transition-colors duration-300 {theme ===
+					"light"
+						? "bg-neutral-200 text-black dark:bg-neutral-700 dark:text-white"
+						: "text-neutral-500 hover:text-black dark:text-neutral-400 dark:hover:text-white"}"
+					onclick={() => setTheme("light")}
 				>
 					<svg
 						height="24"
@@ -89,8 +92,11 @@ function scrollToTop() {
 				<button
 					type="button"
 					aria-label="Dark theme"
-					class="rounded-xl py-2 px-3 transition-colors duration-300 {theme === 'dark' ? 'bg-neutral-200 text-black dark:bg-neutral-700 dark:text-white' : 'text-neutral-500 hover:text-black dark:text-neutral-400 dark:hover:text-white'}"
-					onclick={() => setTheme('dark')}
+					class="rounded-xl py-2 px-3 transition-colors duration-300 {theme ===
+					"dark"
+						? "bg-neutral-200 text-black dark:bg-neutral-700 dark:text-white"
+						: "text-neutral-500 hover:text-black dark:text-neutral-400 dark:hover:text-white"}"
+					onclick={() => setTheme("dark")}
 				>
 					<svg
 						height="24"
@@ -109,8 +115,11 @@ function scrollToTop() {
 				<button
 					type="button"
 					aria-label="System theme"
-					class="rounded-xl py-2 px-3 transition-colors duration-300 {theme === 'system' ? 'bg-neutral-200 text-black dark:bg-neutral-700 dark:text-white' : 'text-neutral-500 hover:text-black dark:text-neutral-400 dark:hover:text-white'}"
-					onclick={() => setTheme('system')}
+					class="rounded-xl py-2 px-3 transition-colors duration-300 {theme ===
+					"system"
+						? "bg-neutral-200 text-black dark:bg-neutral-700 dark:text-white"
+						: "text-neutral-500 hover:text-black dark:text-neutral-400 dark:hover:text-white"}"
+					onclick={() => setTheme("system")}
 				>
 					<svg
 						height="24"
