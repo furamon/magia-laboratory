@@ -1,14 +1,20 @@
 ---
+import { getEntry } from "astro:content";
 import GameList from "@components/GameList.svelte";
 import Layout from "@layouts/Layout.astro";
-import games from "../../data/game-list.json";
 
 export const prerender = true;
+
+const entry = await getEntry("gameList", "list");
+if (!entry) {
+	throw new Error("src/content/game/list.md が見つかりません");
+}
+const { title, description, games } = entry.data;
 ---
 
-<Layout title="所持ゲームリスト" description="所持ゲームのプレイ状況・評価・メモの一覧">
+<Layout title={title} description={description}>
 	<div class="mx-auto max-w-5xl pt-10 sm:pt-0">
-		<h1 class="mb-8 text-4xl font-bold sm:text-5xl">所持ゲームリスト</h1>
+		<h1 class="mb-8 text-4xl font-bold sm:text-5xl">{title}</h1>
 		<noscript><p>絞り込みと並び替えには JavaScript が必要です。</p></noscript>
 		<GameList client:load games={games} />
 	</div>

@@ -1,6 +1,7 @@
-import type gameList from "../data/game-list.json";
+import type { z } from "astro/zod";
+import type { gameListSchema } from "./game-list-content";
 
-export type Game = (typeof gameList)[number];
+export type Game = z.output<typeof gameListSchema>["games"][number];
 
 export const GAME_STATUSES = ["未プレイ", "プレイ中", "クリア済み"] as const;
 

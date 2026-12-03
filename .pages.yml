@@ -25,6 +25,7 @@ content:
     label: Game
     type: collection
     path: src/content/game
+    exclude: [list.md]
     fields:
       - name: title
         type: string
@@ -50,6 +51,71 @@ content:
             type: string
       - name: body
         type: rich-text
+
+  - name: game-list
+    label: 所持ゲームリスト
+    type: file
+    path: src/content/game/list.md
+    operations: false
+    fields:
+      - name: title
+        label: ページタイトル
+        type: string
+        required: true
+      - name: description
+        label: ページ説明
+        type: string
+      - name: games
+        label: ゲーム一覧
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}（{platform}）"
+        fields:
+          - name: id
+            type: uuid
+            hidden: true
+            required: true
+          - name: title
+            label: タイトル
+            type: string
+            required: true
+          - name: platform
+            label: プラットフォーム
+            type: string
+            required: true
+          - name: status
+            label: ステータス
+            type: select
+            required: true
+            default: 未プレイ
+            options:
+              values: [未プレイ, プレイ中, クリア済み]
+          - name: rating
+            label: 評価
+            type: number
+            options: { min: 1, max: 10 }
+          - name: memo
+            label: メモ
+            type: text
+          - name: publisher
+            label: 発売元
+            type: string
+          - name: lastPlayedDate
+            label: 最終プレイ日
+            type: date
+            default: ""
+            options: { format: yyyy-MM-dd }
+          - name: createdAt
+            label: 追加日
+            type: string
+            required: true
+            description: 新規登録時は YYYY-MM-DD で入力してください。既存の日時はそのままで構いません。
+            pattern: '^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:\d{2}\.\d{3}Z)?$'
+          - name: updatedAt
+            type: string
+            hidden: true
 
   - name: creation
     label: Creation

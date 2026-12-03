@@ -1,6 +1,7 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
+import { gameListSchema } from "./lib/game-list-content";
 
 /**
  * カテゴリページのカード（リンクボタン） 1 件のスキーマ。
@@ -21,14 +22,17 @@ const linkItemSchema = z.object({
 
 /**
  * コンテンツコレクション定義。
- * blog / game / creation / lily / text の 5 コレクションを glob() ローダーで管理する。
+ * 記事用の blog / game / creation / lily / text を共通の glob() ローダーで管理する。
  * Markdown（.md）を読み込む。
  * スキーマ: title 必須、date / description / category / draft / links 任意（data-model.md エンティティ 5）。
  * base を各コレクションのディレクトリに設定し、エントリ ID がコレクション相対になるようにする。
  */
-const contentCollection = (base: string) =>
+const contentCollection = (
+	base: string,
+	pattern: string | string[] = "**/*.md",
+) =>
 	defineCollection({
-		loader: glob({ pattern: "**/*.md", base }),
+		loader: glob({ pattern, base }),
 		schema: z.object({
 			title: z.string().min(1),
 			// date は YAML で Date オブジェクトとして解釈される場合があるため、
@@ -43,7 +47,11 @@ const contentCollection = (base: string) =>
 
 export const collections = {
 	blog: contentCollection("./src/content/blog"),
-	game: contentCollection("./src/content/game"),
+	game: contentCollection("./src/content/game", ["**/*.md", "!list.md"]),
+	gameList: defineCollection({
+		loader: glob({ base: "./src/content/game", pattern: "list.md" }),
+		schema: gameListSchema,
+	}),
 	creation: contentCollection("./src/content/creation"),
 	lily: contentCollection("./src/content/lily"),
 	text: contentCollection("./src/content/text"),
