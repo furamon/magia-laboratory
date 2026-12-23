@@ -7,10 +7,7 @@ export const GAME_STATUSES = ["未プレイ", "プレイ中", "クリア済み"]
 
 export type GameStatusFilter = "すべて" | (typeof GAME_STATUSES)[number];
 export type GameSort =
-	| "added-desc"
-	| "last-played-desc"
-	| "rating-desc"
-	| "title-asc";
+	"added-desc" | "last-played-desc" | "rating-desc" | "title-asc";
 
 /**
  * 指定したステータスと機種に一致するゲームを並べ替える。
