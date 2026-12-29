@@ -202,7 +202,7 @@ export default defineConfig({
           transform: translateY(0);
         }
         .hidden-link {
-          display: inline-block;
+          text-decoration: none;
         }
       `,
 		},
