@@ -201,7 +201,7 @@ export default defineConfig({
           opacity: 1;
           transform: translateY(0);
         }
-        .hidden-link {
+        hidden-link {
           text-decoration: none;
         }
       `,
